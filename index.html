@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>شاپینو</title>
+<meta name="claude:search" content="شاپینو یک نمونهٔ اپلیکیشن بازارچهٔ زنانه، دخترانه و کودک است. می‌توان فروشگاه ساخت، محصول با عکس اضافه کرد، جستجو کرد و علاقه‌مندی‌ها را نگه داشت. ظاهر صورتی و دخترانه دارد. Shopino women's marketplace app.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Aref+Ruqaa:wght@700&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f5;--card:#fff;--ink:#3d1433;--soft:#8a5a7c;--berry:#c2276a;--pink:#ff8fb8;--lilac:#e5d6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#240d1f;--card:#391731;--ink:#ffe9f3;--soft:#d3a5c4;--berry:#ff6fa6;--pink:#a83a69;--lilac:#4b356b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#240d1f;--card:#391731;--ink:#ffe9f3;--soft:#d3a5c4;--berry:#ff6fa6;--pink:#a83a69;--lilac:#4b356b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.7}
+main{max-width:720px;margin:auto;padding:0 14px 100px}
+h1,h2{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;margin:14px 0 8px}
+h1{font-size:2.6rem;margin:0;line-height:1.3}
+.awning{background:var(--pink);margin:0 -14px;padding:18px 20px 12px;text-align:center}
+.scallop{height:16px;margin:0 -14px;background:radial-gradient(circle at 50% 0,var(--pink) 15px,transparent 16px) 0 0/32px 16px repeat-x}
+input,select,button{font:inherit;color:inherit}
+input,select{width:100%;padding:10px 16px;border:2px solid var(--pink);border-radius:20px;background:var(--card);margin:5px 0}
+button{border:0;border-radius:30px;padding:7px 16px;background:var(--lilac);cursor:pointer}
+button.main,button[aria-pressed=true]{background:var(--berry);color:var(--bg)}
+:focus-visible{outline:3px solid var(--berry)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
+.chips button{white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{background:var(--card);border-radius:80px 80px 18px 18px;padding:8px;text-align:center}
+.pic{aspect-ratio:1;border-radius:80px 80px 12px 12px;background:var(--lilac);display:grid;place-items:center;font-size:3.5rem;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.shop{display:block;width:100%;text-align:start;background:var(--card);border-radius:20px;margin:8px 0;padding:14px}
+small{color:var(--soft);display:block}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;justify-content:space-around;background:var(--card);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0}
+nav button{background:none;padding:6px 10px}
+nav button[aria-pressed=true]{background:var(--berry)}
+#msg{text-align:center;color:var(--berry);font-weight:700}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ff6fa6' opacity='.22'%3E%3Cpath d='M30 42C8 28 18 12 30 22C42 12 52 28 30 42Z'/%3E%3Cg transform='translate(88 85)'%3E%3Ccircle cy='-9' r='7'/%3E%3Ccircle cx='9' r='7'/%3E%3Ccircle cy='9' r='7'/%3E%3Ccircle cx='-9' r='7'/%3E%3C/g%3E%3Ccircle cx='90' cy='25' r='3'/%3E%3Ccircle cx='25' cy='90' r='4'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,var(--bg),var(--lilac) 55%,var(--bg))}
+body{background:transparent}html{background:var(--bg)}
+.open{display:block;width:100%;background:none;border-radius:0;padding:0}
+.panel{background:var(--card);border:2px dashed var(--pink);border-radius:28px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+.panel label{display:block;font-weight:700;margin-top:8px}
+textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--pink);border-radius:20px;padding:10px 16px}
+.big{max-width:520px;margin:0 -14px;font-size:8rem;border-radius:0 0 50% 50%/0 0 12% 12%;background:linear-gradient(145deg,var(--lilac),var(--pink))}
+@media(min-width:550px){.big{margin:0 auto}}
+.detail .awning,.detail .scallop,.detail nav{display:none}
+.detail main{padding-bottom:30px}
+.back{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:2;background:var(--card);width:44px;height:44px;padding:0}
+.panel,.item,.shop{box-shadow:0 8px 22px rgba(194,39,106,.18)}
+button.main,.act{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff}
+.detail .panel .main,.act{display:block;width:100%;text-align:center;padding:12px;margin:8px 0;border-radius:30px;text-decoration:none;font-weight:700}
+.awning h1{text-shadow:0 3px 0 var(--card)}
+.heart{right:auto;left:12px;font-size:1.3rem}
+.wide{display:block;width:100%;margin:8px 0;padding:11px}
+.act{border:0}
+.price{font-size:1.3rem;color:var(--berry)}
+.row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--pink);padding:6px 0}
+.bubble{background:var(--card);border-radius:18px;padding:8px 14px;margin:8px 0;width:fit-content;max-width:85%;margin-inline-start:auto;overflow-wrap:anywhere}
+.bubble.me{background:var(--lilac);margin-inline:0 auto}
+nav button{font-size:.8rem;padding:6px 7px}
+.pic.big{width:74%;max-width:300px;margin:64px auto 8px;border-radius:150px 150px 24px 24px;font-size:4.5rem}
+.slide{grid-area:1/1;width:100%;height:100%;display:grid;place-items:center;opacity:0;transition:opacity .6s;min-height:0}
+.slide.on{opacity:1}
+.big{grid-template:100%/100%}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:8px;background:var(--pink)}
+.dots i.on{width:22px;background:var(--berry)}
+.panel .choice{display:flex;gap:10px;font-weight:400;padding:8px 0}
+.choice input{width:auto}
+.search{display:flex;gap:10px;align-items:center}
+.search button{position:relative;flex:none;width:48px;height:48px;padding:0;font-size:1.5rem;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 6px 14px rgba(194,39,106,.35)}
+.search button b{position:absolute;top:-4px;left:-4px;background:var(--card);color:var(--berry);font-size:.75rem;line-height:20px;min-width:20px;border-radius:20px}
+nav{inset-inline:12px;bottom:0;max-width:480px;margin:0 auto calc(2px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:36px;border:2px solid var(--pink);box-shadow:0 10px 28px rgba(194,39,106,.3)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;line-height:1.5;border-radius:28px;font-weight:700}
+nav button span{font-size:1.5rem;transition:transform .2s}
+nav button[aria-pressed=true]{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+nav button[aria-pressed=true] span{transform:translateY(-2px) scale(1.15)}
+main{padding-bottom:110px}
+.awning{padding:10px 16px 4px;font-size:.85rem;line-height:1.6}
+.awning h1{font-size:2rem;text-shadow:none}
+.scallop{height:10px;margin-bottom:10px;background:radial-gradient(circle at 50% 0,var(--pink) 9px,transparent 10px) 0 0/20px 10px repeat-x}
+.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.item{position:relative;display:flex;flex-direction:column;padding:6px 6px 8px;border-radius:20px;text-align:start;min-width:0}
+.item .open{text-align:start;line-height:1.6;color:inherit}
+.item .pic{border-radius:15px;margin-bottom:6px}
+.item .open b,.item .open small{display:block;padding:0 4px;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .open small{font-size:.75rem}
+.item>div{padding:2px 4px 6px;color:var(--berry);font-weight:700;margin-top:auto}
+.item [data-fav]{position:absolute;top:12px;left:12px;width:34px;height:34px;padding:0;background:var(--card);color:var(--berry)}
+.item [data-fav][aria-pressed=true]{background:var(--berry);color:var(--card)}
+.item [data-buy]{width:100%;padding:4px;font-weight:700;font-size:.85rem}
+.grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:14px 8px;padding-top:8px}
+.item{padding:5px 5px 7px;border-radius:60px 60px 18px 18px;border:2px solid var(--pink);text-align:center}
+.item::before{content:"🎀";position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:1;font-size:1.1rem;pointer-events:none}
+.item .pic{border-radius:55px 55px 12px 12px;font-size:2.3rem;margin-bottom:3px}
+.item .open{text-align:center}
+.item .open b,.item .open small{font-size:.75rem;padding:0}
+.item .open small{font-size:.65rem}
+.item>div{font-size:.72rem;padding:0 0 4px}
+.item [data-fav]{top:auto;bottom:auto;margin-top:0;top:48px;left:7px;width:26px;height:26px;font-size:.8rem}
+.item [data-buy]{padding:1px;font-size:.72rem;color:#fff;background:linear-gradient(120deg,var(--g1),var(--g2))}
+.shoprow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--pink)}
+.avatar{display:inline-grid;place-items:center;flex:none;width:60px;height:60px;border-radius:50%;overflow:hidden;font-size:1.8rem;background:var(--lilac);border:3px solid var(--pink)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0;font-size:.85rem}
+.info>*{display:block}
+.rank{font-size:1.4rem}
+.star{color:#d98a00;display:inline}
+.rate button{background:none;padding:0 4px;font-size:1.6rem;color:#d98a00}
+.shoprow{position:relative;margin:16px 0;padding:12px}
+.shoprow .avatar{order:2;width:68px;height:68px}
+.shoprow .info>b{font-family:Lalezar,Vazirmatn,sans-serif;font-size:1.6rem;font-weight:400;line-height:1.5;overflow-wrap:anywhere}
+.shoprow .rank{position:absolute;left:6px;top:-12px;font-size:1.6rem;line-height:1.3;color:var(--berry);font-weight:700}
+.shoprow .avatar{width:88px;height:88px;font-size:2.8rem}
+nav{z-index:5}
+#view>h2:first-child{display:none}
+.lst .awning{background:linear-gradient(120deg,#ff8fb8,#c9a8ff);margin:10px 0 0;padding:8px 14px 10px;border-radius:26px;color:#3d1433;box-shadow:0 6px 16px rgba(194,39,106,.25)}
+.lst .awning h1{font-size:1.5rem;line-height:1.4;text-shadow:none;color:#fff;-webkit-text-stroke:0;filter:drop-shadow(0 2px 0 rgba(142,58,168,.6))}
+.lst .awning{font-size:.75rem}
+.lst .scallop{display:none}
+.lst #msg{margin:0}
+.lst .awning{padding:12px 14px 14px;font-family:'Aref Ruqaa',Vazirmatn,serif;font-size:1.15rem;line-height:1.6}
+.lst .awning h1{display:flex;align-items:center;justify-content:center;gap:10px;font-size:2.6rem;line-height:1.3;letter-spacing:0;filter:drop-shadow(0 3px 0 #8e3aa8)}
+.logo{width:76px;height:76px;flex:none;filter:drop-shadow(0 3px 0 #8e3aa8)}
+.sub{display:inline-block;margin-top:6px;padding:3px 18px;border-radius:20px;background:#fff;color:#b81f66;font-size:1.25rem;font-weight:700;box-shadow:0 3px 0 #8e3aa8}
+:root[data-theme=dark] .sub{background:#391731;color:#ffe9f3}
+.lst .awning{padding:8px 12px 10px}
+.lst .awning h1{font-size:1.9rem;gap:8px}
+.logo{width:54px;height:54px}
+.sub{margin-top:2px;padding:0 14px;font-size:.95rem;line-height:1.7}
+.shoprow .side{order:2;display:flex;flex-direction:column;align-items:center;width:110px;flex:none;gap:2px}
+.shoprow .side .avatar{order:0}
+.ct{display:block;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem;color:var(--soft);direction:ltr}
+.shoprow .info{text-align:start}
+.shophead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hinfo{flex:1;min-width:0}
+.hinfo h2{font-size:2rem;margin:0}
+.shophead .side{display:flex;flex-direction:column;align-items:center;width:110px;flex:none;gap:2px}
+.shophead .avatar{width:88px;height:88px;font-size:2.8rem}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% 8%,rgba(255,143,184,.45),transparent 38%),radial-gradient(circle at 92% 30%,rgba(190,160,255,.45),transparent 40%),radial-gradient(circle at 20% 90%,rgba(255,190,214,.5),transparent 42%),radial-gradient(circle at 85% 95%,rgba(200,170,255,.4),transparent 35%)}
+.panel:has(.shophead){background:linear-gradient(180deg,var(--lilac),var(--card) 65%)}
+.cm{display:flex;gap:10px;padding:10px 0;border-top:1px dashed var(--pink)}
+.cm p{margin:2px 0 0}
+.avatar.sm{width:40px;height:40px;font-size:1.1rem;border-width:2px;font-weight:700}
+.cmh{font-size:1.3rem;margin:14px 0 4px}
+.rate{margin:4px 0}
+.cbtn{margin-top:6px;background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;font-weight:700;font-size:.85rem}
+.sheet-bg{position:fixed;inset:0;z-index:20;background:rgba(61,20,51,.55);display:flex}
+.sheet{width:100%;max-width:560px;margin:auto auto 0;max-height:82vh;overflow:auto;background:var(--card);border-radius:30px 30px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));border-top:4px solid var(--pink)}
+.tabs{display:flex;gap:8px;margin-bottom:8px;position:sticky;top:-14px;background:var(--card);padding:6px 0}
+.tabs button{flex:1}.tabs button:last-child{flex:none;background:none}
+.big-stars button{font-size:2.2rem;padding:0 4px;background:none;color:#d98a00}
+.out{background:#fff;color:#b81f66;padding:0 12px;font-size:.8rem;margin-inline-start:4px}
+.authtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--lilac);padding:5px;border-radius:30px;margin:10px 0}
+.authtabs button{padding:10px;font-size:1.05rem;font-weight:700;background:none}
+.authtabs button[aria-pressed=true]{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;box-shadow:0 3px 8px rgba(194,39,106,.35)}
+.err{min-height:1.4em;margin:6px 0;color:#c0143c;font-weight:700}
+:root[data-theme=dark] .err{color:#ff9ab8}
+.demo{background:var(--lilac);border-radius:16px;padding:8px 12px}
+.code{font-size:1.5rem;letter-spacing:4px;color:var(--berry)}
+html{overflow-y:scroll}
+#msg{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline:14px;max-width:420px;margin:0 auto;z-index:30;background:var(--card);border:2px solid var(--pink);border-radius:20px;padding:8px 14px;box-shadow:0 8px 22px rgba(194,39,106,.3)}
+#msg:empty{display:none}
+.awning{min-height:92px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.lst .awning{margin:0 0 20px}
+.lst .scallop{display:none}
+nav{height:68px;transform:translateZ(0);will-change:transform;transition:none}
+nav button{height:100%;justify-content:center;padding-block:0}
+nav button[aria-pressed=true] span{transform:none}
+.typing nav{visibility:hidden;pointer-events:none}
+.shopp .awning,.shopp .scallop{display:none}
+.shopp #view{padding-top:12px}
+.shopp #view>.panel:first-child{margin-top:0}
+.panel .chip{display:inline-block;margin:4px 3px;position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;background:var(--lilac);font-weight:400;border:2px solid transparent;transition:all .15s}
+.chip span::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--pink);background:transparent;box-sizing:border-box;flex:none}
+.chip input:checked+span{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;font-weight:700;border-color:#fff;box-shadow:0 0 0 2px var(--berry),0 4px 10px rgba(194,39,106,.35)}
+.chip input:focus-visible+span{outline:3px solid var(--berry);outline-offset:2px}
+.chip input:checked+span::before{content:"✓";display:grid;place-items:center;border-color:#fff;background:#fff;color:#c2276a;font-size:.8rem;font-weight:700;line-height:1}
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+input,select,textarea{font-size:16px}
+textarea{resize:none;overflow:auto}
+.shopp #view>.panel:first-child{height:310px;overflow:hidden;display:flex;flex-direction:column}
+.shopp .hinfo h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shopp .panel:first-child>p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0}
+.shopp .panel:first-child>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shopp #view>.panel.shopbox{height:262px;display:block;overflow:hidden}
+.shopbox .shophead{align-items:flex-start}
+.shopbox .hinfo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cat{padding:3px 12px;border-radius:20px;background:linear-gradient(120deg,var(--pink),var(--lilac));color:var(--ink);font-weight:700;font-size:.85rem;border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--pink)}
+.ratebar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border-radius:22px;padding:6px 14px;margin:8px 0;box-shadow:0 6px 16px rgba(194,39,106,.15);font-size:.9rem}
+.ratebar .cbtn{margin:0}
+.shopp #view>.panel.shopbox{height:auto;overflow:visible;padding:12px 10px 12px 8px}
+.shopbox .shophead .side{width:150px;align-items:flex-end;gap:4px}
+.shopbox .avatar{width:92px;height:96px;border-radius:22px;font-size:2.8rem}
+.shoprow .avatar{border-radius:22px;height:88px}
+.shopbox a.ct{margin-top:0;max-width:150px;display:block;font-size:.88rem;font-weight:700;color:var(--berry);background:var(--lilac);border-radius:14px;padding:2px 10px;text-decoration:none}
+.cats{margin-top:8px}
+.shopp #view>.panel.shopbox{margin-bottom:0;border-bottom:0;border-radius:28px 28px 0 0}
+.ratebar{margin:0 0 12px;border:3px solid var(--berry);border-radius:0 0 28px 28px;background:linear-gradient(120deg,var(--card),var(--lilac));padding:8px 14px;font-size:1.05rem;box-shadow:0 8px 18px rgba(194,39,106,.22)}
+.ratebar .star{font-size:1.7rem;letter-spacing:1px;vertical-align:middle}
+.ratebar .cbtn{padding:10px 20px;font-size:1.05rem}
+.drow{position:relative;background:var(--card);border-radius:22px;margin:10px 0;box-shadow:0 6px 16px rgba(194,39,106,.15);border:1.5px solid var(--pink)}
+.drowb{display:flex;gap:12px;width:100%;padding:10px;background:none;border-radius:22px;text-align:start;align-items:stretch;color:inherit;min-width:0}
+.dtext{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dtext b{font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dprice{color:var(--berry);font-weight:700}
+.dtext small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.6}
+.dtags{margin-top:auto}
+.dtags i{font-style:normal;font-size:.75rem;background:var(--lilac);padding:2px 10px;border-radius:12px}
+.dimg{width:112px;height:112px;flex:none;border-radius:18px;overflow:hidden;background:var(--lilac);display:grid;place-items:center;font-size:2.8rem}
+.dimg img{width:100%;height:100%;object-fit:cover}
+.dfav{position:absolute;left:16px;top:16px;width:32px;height:32px;padding:0;background:var(--card);color:var(--berry);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.dfav[aria-pressed=true]{background:var(--berry);color:var(--card)}
+.shoprow{margin:8px 0;padding:14px 12px 10px}
+.shoprow .rank{left:4px;top:2px;font-size:1.5rem;z-index:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+:root{--g1:#c2276a;--g2:#8e3aa8}
+:root[data-accent=purple]{--g1:#7b3fd1;--g2:#c2276a}
+:root[data-accent=peach]{--g1:#e8742a;--g2:#d6336c}
+:root[data-accent=mint]{--g1:#1f9c6d;--g2:#2a7fb5}
+:root[data-accent=purple][data-theme=light]{--bg:#f6f0ff;--pink:#b894ff;--berry:#7b3fd1;--lilac:#e6dcff;--ink:#2a1450}
+:root[data-accent=peach][data-theme=light]{--bg:#fff3ea;--pink:#ffb27a;--berry:#d9641a;--lilac:#ffe0cc;--ink:#43200c}
+:root[data-accent=mint][data-theme=light]{--bg:#eefaf4;--pink:#7fd6ae;--berry:#1f8f63;--lilac:#d2f3e3;--ink:#0f3a2a}
+:root[data-accent=purple][data-theme=dark]{--bg:#1c1030;--card:#2b1a4a;--pink:#6e47b8;--berry:#b794ff;--lilac:#3f2a6d}
+:root[data-accent=peach][data-theme=dark]{--bg:#2a1608;--card:#42240f;--pink:#b36327;--berry:#ffa05c;--lilac:#5a3414}
+:root[data-accent=mint][data-theme=dark]{--bg:#0d2a20;--card:#14402f;--pink:#2f8a64;--berry:#5fe0a8;--lilac:#1f5c44}
+.panel h3{margin:0 0 8px;font-size:1.1rem}
+.prof{display:flex;align-items:center;gap:14px}
+.prof .avatar{width:64px;height:64px;font-weight:700}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.dot{width:40px;height:40px;padding:0;border-radius:50%;border:3px solid var(--card)}
+.dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--berry)}
+nav button{font-size:.72rem;padding-inline:2px}
+details{border-top:1px dashed var(--pink);padding:8px 0}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details p{margin:6px 0 0}
+.shopp nav{display:none}
+.shopp main{padding-bottom:24px}
+.back2{background:var(--card);font-weight:700;margin:0 0 10px;padding:8px 18px;box-shadow:0 4px 10px rgba(194,39,106,.2)}
+.old{opacity:.6;text-decoration:line-through;font-weight:400;font-size:.85em}
+.off{font-style:normal;background:#e53170;color:#fff;border-radius:10px;padding:0 7px;font-size:.75rem;margin-inline-start:4px}
+.awning{position:relative}
+.hsearch{position:absolute;left:10px;top:10px;width:42px;height:42px;padding:0;font-size:1.25rem;background:var(--card);box-shadow:0 3px 8px rgba(194,39,106,.3)}
+.oact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 10px 10px}
+.oact button{padding:5px 16px;font-size:.85rem}
+.oact span{font-size:.85rem;font-weight:700}
+.boxfoot{margin-top:8px}
+.boxfoot button{width:100%;padding:7px;font-weight:700;background:linear-gradient(120deg,var(--pink),var(--lilac));color:var(--ink)}
+#over .act{display:block;text-align:center;padding:11px;margin:8px 0;border-radius:30px;text-decoration:none;font-weight:700}
+.sheet-bg.top{align-items:flex-start}
+.sheet-bg.top .sheet{margin:0 auto auto;max-height:70vh;border-radius:0 0 30px 30px;border-top:0;border-bottom:4px solid var(--pink);padding-top:calc(14px + env(safe-area-inset-top,0px))}
+#ovres{max-height:45vh;overflow:auto}
+.cp{padding:0 10px;font-size:.75rem;background:var(--lilac);margin-inline-start:4px;vertical-align:middle}
+.sheet-bg{background:rgba(61,20,51,.4)}
+.sheet-bg.full{display:block;overflow:auto;overscroll-behavior:contain;background:linear-gradient(160deg,var(--bg),var(--lilac))}
+.sheet-bg.full .sheet{margin:0 auto;max-height:none;min-height:100%;background:transparent;border:0;border-radius:0;overflow:visible;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 24px}
+.sheet-bg.full .tabs{position:static}
+#ovres{max-height:none;overflow:visible}
+.cp{display:inline-flex;align-items:center;padding:4px 8px;line-height:1;color:var(--berry);vertical-align:middle}
+.hinfo .cp{background:none;box-shadow:none;padding:0 2px;margin-inline-start:0;border-radius:6px;min-width:0}
+.hinfo .cp svg{width:14px;height:14px}
+.pin{color:var(--berry);vertical-align:-3px}
+.pic,.dimg{position:relative}
+.item.sold,.drow.sold{opacity:.8}
+.sold img{filter:grayscale(1)}
+.sbadge{position:absolute;inset-inline:0;bottom:8px;margin:auto;width:fit-content;background:rgba(70,70,70,.88);color:#fff;font-style:normal;font-weight:700;font-size:.72rem;padding:2px 12px;border-radius:14px;z-index:1}
+.pic.big .sbadge{font-size:.95rem;bottom:14px;padding:4px 18px}
+.soldbar{background:var(--lilac);text-align:center;border-radius:30px;padding:12px;font-weight:700;margin:8px 0}
+button:disabled{opacity:.6;cursor:default}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid var(--pink)}
+.boxfoot{display:flex;gap:8px}
+.boxfoot button{flex:1;width:auto}
+.boxfoot .fbtn[aria-pressed=true]{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff}
+.frow{display:flex;align-items:center;gap:8px}
+.frow .shop{flex:1;width:auto;margin:6px 0}
+.unf{flex:none;width:36px;height:36px;padding:0;background:var(--lilac)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.st{background:var(--lilac);border-radius:16px;padding:8px 4px;text-align:center}
+.st span{font-size:1.3rem}.st b{display:block;font-size:1.2rem;color:var(--berry)}.st small{font-size:.7rem}
+.sheet-bg.mid{align-items:center;justify-content:center;padding:20px;background:rgba(61,20,51,.55)}
+.tourcard{background:var(--card);border-radius:30px;padding:22px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.35);border:3px solid var(--pink)}
+.tourcard .te{font-size:3.4rem;line-height:1.2}
+.tourcard h2{margin:6px 0}
+.tourcard .dots{margin:12px 0}
+*,*::before,*::after{touch-action:manipulation}
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mgbar{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,var(--pink),var(--lilac));border-radius:26px;padding:10px 14px;margin:0 0 10px;box-shadow:0 6px 16px rgba(194,39,106,.25)}
+.mgbar .logo{width:54px;height:54px;flex:none;filter:drop-shadow(0 2px 0 #8e3aa8)}
+.mgbar h1{font-size:1.8rem;color:#fff;margin:0;line-height:1.3;filter:drop-shadow(0 2px 0 #8e3aa8)}
+.mgbar span{font-size:.82rem;color:var(--ink);font-weight:700}
+.mgs{margin-inline-start:auto;text-align:center;background:var(--card);border-radius:16px;padding:4px 14px;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.mgs b{display:block;font-size:1.25rem;color:var(--berry)}.mgs small{font-size:.7rem}
+.store{position:relative;margin-bottom:14px}
+.awn{display:block;width:100%;height:58px;filter:drop-shadow(0 6px 6px rgba(194,39,106,.3))}
+.sign{position:relative;margin:16px auto 0;width:78%;max-width:300px;background:var(--card);border:3px solid var(--berry);border-radius:20px;text-align:center;padding:6px 10px 8px;box-shadow:0 8px 16px rgba(194,39,106,.22)}
+.sign b{display:block;font-family:Lalezar,Vazirmatn,sans-serif;font-size:1.8rem;font-weight:400;color:var(--berry);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sign span{font-size:.85rem;font-weight:700}
+.str{position:absolute;top:-17px;width:3px;height:17px;background:var(--berry)}
+.str.l{left:22%}.str.r{right:22%}
+.win{display:flex;gap:8px;margin:14px 14px 0;background:linear-gradient(160deg,rgba(255,255,255,.65),var(--lilac));border:3px solid var(--card);border-radius:20px;padding:8px;box-shadow:inset 0 0 12px rgba(255,255,255,.7),0 4px 10px rgba(194,39,106,.15)}
+.win div{flex:1;text-align:center}.win b{display:block;font-size:1.25rem;color:var(--berry)}.win small{font-size:.72rem}
+.storehd .awning{background:none;box-shadow:none;padding:0;margin:0 -14px 4px;min-height:0;display:block}
+.storehd .scallop{display:none}
+.shopp .store{margin:0 -14px 14px}
+.rvlist{text-align:start;margin:10px 0}
+.rv{padding:6px 4px;opacity:.5;font-weight:700}
+.rv span{display:inline-block;width:24px}
+.rv.now,.rv.ok{opacity:1}.rv.ok span{color:#1f9c6d}
+.prog{height:10px;background:var(--lilac);border-radius:10px;overflow:hidden;margin:6px 0 12px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2));transition:width .6s}
+.boxfoot{align-items:center;gap:8px;margin-top:10px}
+.boxfoot .grow{flex:1}
+.fc{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;padding:3px 10px;border-radius:16px;background:var(--card);border:2px solid var(--pink)}
+.fc b{font-size:1.15rem;color:var(--berry);line-height:1.2}.fc small{font-size:.68rem;line-height:1.2}
+.boxfoot .fbtn{flex:1;padding:11px 8px;font-size:1rem;font-weight:700;border-radius:26px;color:#fff;background:linear-gradient(120deg,var(--g1),var(--g2));box-shadow:0 5px 12px rgba(194,39,106,.3)}
+.boxfoot .fbtn[aria-pressed=true]{background:var(--lilac);color:var(--berry);box-shadow:none;border:2px solid var(--pink)}
+.boxfoot .shr{flex:none;width:42px;height:42px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--card);color:var(--berry);border:2px solid var(--pink)}
+.ratebar>span{white-space:nowrap;font-size:.92rem}
+.ratebar .star{font-size:1.45rem;letter-spacing:0}
+.ratebar .cbtn{padding:8px 16px;font-size:.95rem;white-space:nowrap}
+.shopbox .shophead .side{width:172px}
+.shopbox a.ct{max-width:172px}
+</style>
+</head>
+<body>
+<main><div class="awning"><h1>🎀 شاپینو</h1>بازارچهٔ دخترونه، زنونه و کوچولوها</div><div class="scallop"></div><p id="msg" role="status"></p><div id="view"></div></main>
+<nav id="nav"></nav><div id="over"></div>
+<script>
+const cats=['همه','لباس زنانه','دخترانه','بچگانه','آرایشی','زیورآلات','کیف و کفش','کیک و شیرینی'];
+let data={shops:[{id:'a',name:'گلبهار',phone:'',demo:1},{id:'b',name:'نی‌نی ناز',phone:'',demo:1}],
+products:[['a','پیراهن گلدار',850,'لباس زنانه','👗'],['b','ست نوزادی',620,'بچگانه','🧸'],['a','گوشوارهٔ مروارید',240,'زیورآلات','💎'],['a','رژ لب گلبهی',190,'آرایشی','💄'],['b','کفش دخترانه',540,'دخترانه','🩰'],['a','کیف دستی صورتی',730,'کیف و کفش','👜']].map((p,i)=>({id:'p'+i,shop:p[0],name:p[1],price:p[2],cat:p[3],emoji:p[4]})),favs:[]};
+try{data=JSON.parse(localStorage.getItem('shopino'))||data}catch(e){}
+for(const [id,name,icon,item,price,cat,emoji] of [['c','ملکه بانو','👑','لباس مجلسی',1800,'لباس زنانه','👗'],['d','رز بیوتی','🌹','ست آرایشی',960,'آرایشی','💅'],['e','پرنسس کوچولو','🦄','تل پاپیونی',150,'دخترانه','🎀'],['f','شیرین‌خانه','🎂','کیک تولد دخترانه',1200,'کیک و شیرینی','🎂']])if(!data.shops.some(s=>s.id===id)){data.shops.push({id,name,icon,phone:'',demo:1});data.products.unshift({id:'demo-'+id,shop:id,name:item,price,cat,emoji})}
+for(const [k,shop,name,price,cat,emoji,off,sold,desc] of [["x1", "a", "روسری ابریشمی", 390, "لباس زنانه", "🧣", 0, 0, "روسری نرم و سبک با رنگ‌های شاد، مناسب همهٔ فصل‌ها."], ["x2", "a", "دستبند طلایی", 480, "زیورآلات", "📿", 0, 1, "دستبند ظریف و براق، هدیه‌ای قشنگ."], ["x3", "a", "کیف مجلسی", 1200, "کیف و کفش", "👛", 15, 0, "کیف کوچک و شیک برای مهمانی و عروسی."], ["x4", "a", "مانتوی بهاره", 1500, "لباس زنانه", "🧥", 0, 0, "مانتوی راحت با پارچهٔ خنک و دوخت تمیز."], ["x5", "b", "عروسک پولیشی", 350, "بچگانه", "🧸", 10, 0, "عروسک نرم و بامزه، مناسب بغل‌کردن."], ["x6", "b", "لباس نوزادی دو تکه", 540, "بچگانه", "👶", 0, 1, "پنبه‌ای و نرم، مناسب پوست حساس نوزاد."], ["x7", "b", "کلاه خرگوشی", 220, "دخترانه", "🐰", 0, 0, "کلاه گرم با گوش‌های بلند و بامزه."], ["x8", "b", "کفش نوزادی", 300, "بچگانه", "👟", 0, 0, "کفش سبک با کف نرم برای قدم‌های اول."], ["x9", "c", "پیراهن شب", 2600, "لباس زنانه", "👗", 20, 0, "پیراهن بلند مجلسی با دوخت شیک و پارچهٔ برّاق."], ["x10", "c", "کفش پاشنه‌دار", 1400, "کیف و کفش", "👠", 0, 0, "کفش مجلسی راحت با پاشنهٔ مناسب."], ["x11", "c", "گردنبند نگین‌دار", 900, "زیورآلات", "💍", 0, 1, "گردنبند ظریف با نگین‌های درخشان."], ["x12", "d", "عطر گل رز", 1100, "آرایشی", "🌹", 25, 0, "عطر ملایم و خوش‌بو با ماندگاری بالا."], ["x13", "d", "پالت سایه", 680, "آرایشی", "🎨", 0, 0, "پالت سایه با ۱۲ رنگ ملایم و پرپیگمان."], ["x14", "d", "لاک ناخن صورتی", 120, "آرایشی", "💅", 0, 1, "لاک براق و زودخشک با رنگ صورتی."], ["x15", "d", "گیرهٔ مو نگین‌دار", 90, "زیورآلات", "✨", 0, 0, "گیرهٔ کوچک و قشنگ برای موهای بلند."], ["x16", "e", "تاج پرنسسی", 260, "دخترانه", "👑", 10, 0, "تاج درخشان برای جشن تولد و مهمانی."], ["x17", "e", "کیف مدرسه‌ای", 750, "دخترانه", "🎒", 0, 0, "کیف سبک و محکم با طرح‌های دخترانه."], ["x18", "e", "ست رنگ‌آمیزی", 180, "بچگانه", "🖍️", 0, 0, "ست کامل مداد رنگی و دفتر نقاشی."], ["x19", "f", "کیک روز مادر", 900, "کیک و شیرینی", "💐", 10, 0, "کیک خامه‌ای با گل‌های خوراکی، هدیهٔ شیرین برای مادر."], ["x20", "f", "کاپ‌کیک ست ۶ تایی", 300, "کیک و شیرینی", "🧁", 0, 0, "کاپ‌کیک‌های نرم با خامهٔ رنگی، مناسب مهمانی کوچک."], ["x21", "f", "ماکارون رنگی", 380, "کیک و شیرینی", "🍬", 0, 0, "ماکارون ترد با مغز خامه‌ای و طعم‌های مختلف."], ["x22", "f", "شیرینی نخودچی خانگی", 250, "کیک و شیرینی", "🍪", 0, 1, "شیرینی سنتی و خوش‌عطر، پخت خانگی."]])if(!data.products.some(p=>p.id==='demo-'+k))data.products.push({id:'demo-'+k,shop,name,price,cat,emoji,desc,...(off?{off}:{}),...(sold?{sold:1}:{})});
+{const df=data.products.find(x=>x.id==='demo-f');if(df&&!df.desc)df.desc='کیک تولد دخترانه با تزیین خامه و فوندانت؛ سفارش از یک روز قبل.'}
+{const p3=data.products.find(x=>x.id==='p3');if(p3&&p3.sold===undefined)p3.sold=1}
+let page='home',cat='همه',q='',open=null,view=null,ordering=false,reporting=false;
+function orderBox(s){const n=s.demo?'0700000000':String(s.phone||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[^0-9+]/g,''),w=n.replace(/^\+|^00/,'').replace(/^0/,'93');return `<div class="panel" id="order"><h2>💌 سفارش از ${esc(s.name)}</h2><p>شمارهٔ فروشنده: <b dir="ltr">${n}</b>${s.demo?' (فیک، برای نمایش)':''}</p><button class="act" data-chat="${s.id}">💬 چت در شاپینو</button>`+(s.demo?'':`<a class="act" target="_blank" rel="noopener" href="https://wa.me/${w}">واتساپ</a><a class="act" href="tel:${n}">📞 تماس</a>`)+'</div>'}
+const demoDesc={p0:'پیراهن نخی و سبک با گل‌های ریز، مناسب بهار و مهمانی.',p1:'ست نرم و لطیف برای پوست حساس نوزاد.',p2:'گوشوارهٔ ظریف مرواریدی برای هر روز و مجلس.',p3:'رژ لب گلبهی با رنگ ملایم.',p4:'کفش راحت دخترانه با پاپیون.',p5:'کیف کوچک و شیک صورتی.'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function save(){try{localStorage.setItem('shopino',JSON.stringify(data));return true}catch(e){say('حافظه پر است یا در دسترس نیست؛ بعد از بستن صفحه ذخیره نمی‌ماند.');return false}}
+let sayT;function say(t){const m=$('#msg');m.textContent=t;clearTimeout(sayT);if(t)sayT=setTimeout(()=>m.textContent='',4000)}
+function cards(list){return list.length?'<div class="grid">'+list.map(p=>{const s=data.shops.find(s=>s.id===p.shop),f=data.favs.includes(p.id);return `<div class="item${p.sold?' sold':''}"><button class="open" data-view="${p.id}"><div class="pic">${p.img?`<img src="${p.img}" alt="${esc(p.name)}">`:p.emoji||'🎀'}${p.sold?'<em class="sbadge">ناموجود</em>':''}</div><b>${esc(p.name)}</b><small>${esc(s.name)}</small></button><div>${priceHTML(p)}</div>${p.sold?'<button disabled>ناموجود</button>':own(s)?'<button disabled>آگهی شما</button>':`<button data-buy="${p.id}">سفارش</button>`}</div>`}).join('')+'</div>':'<p>هنوز محصولی اینجا نیست 🌸</p>'}
+function results(){return cards([...data.products].reverse().filter(p=>(cat==='همه'||p.cat===cat)&&!p.sold&&appr(data.shops.find(x=>x.id===p.shop))&&p.name.includes(q)))}
+function slides(p){const l=p.imgs||(p.img?[p.img]:null),a=l?l.map(x=>`<img src="${x}" alt="${esc(p.name)}">`):['','✨','🌸','🎀'].map(x=>`<span>${p.emoji}${x}</span>`);return `<div class="pic big">${a.map((x,i)=>`<div class="slide ${i?'':'on'}">${x}</div>`).join('')}${p.sold?'<em class="sbadge">ناموجود</em>':''}</div><div class="dots">${a.map((x,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`}
+setInterval(()=>{for(const q of ['.big .slide','.dots i']){const a=[...document.querySelectorAll(q)];if(a.length<2)continue;const i=a.findIndex(x=>x.classList.contains('on'));a[i].classList.remove('on');a[(i+1)%a.length].classList.add('on')}},2500);
+document.addEventListener('input',e=>{if(e.target.id==='qty')$('#total').textContent=fin(data.products.find(p=>p.id===view))*e.target.value.toLocaleString('fa-IR')+' افغانی'});
+const base={a:[4.8,120],b:[4.6,85],c:[4.9,210],d:[4.4,64],e:[4.2,38],f:[4.7,95]};
+const votes=s=>(base[s.id]?base[s.id][1]:0)+(s.mine?1:0);
+const score=s=>votes(s)?((base[s.id]?base[s.id][0]*base[s.id][1]:0)+(s.mine||0))/votes(s):0;
+const stars=(s,full)=>votes(s)?`<span class="star">${'★'.repeat(Math.round(score(s)))}${'☆'.repeat(5-Math.round(score(s)))}</span> ${score(s).toLocaleString('fa-IR',{maximumFractionDigits:1})}${full?` (${votes(s).toLocaleString('fa-IR')} رأی)`:''}`:'تازه‌وارد ✨';
+const avatar=s=>`<span class="avatar">${s.logo?`<img src="${s.logo}" alt="">`:s.icon||(s.id==='b'?'🧸':'🌷')}</span>`;
+const tel=n=>String(n).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[^0-9+]/g,'');
+const demoOff={p0:20,p2:15,p4:30,'demo-c':10,'demo-d':25};
+const off=p=>p.off||demoOff[p.id]||0;
+const fin=p=>Math.round(p.price*(100-off(p))/100);
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const priceHTML=p=>off(p)?`<s class="old">${fa(p.price)}</s> ${fa(fin(p))} افغانی <i class="off">٪${fa(off(p))}</i>`:`${fa(p.price)} افغانی`;
+const ci={'لباس زنانه':'👗','دخترانه':'🩰','بچگانه':'🧸','آرایشی':'💄','زیورآلات':'💎','کیف و کفش':'👜','کیک و شیرینی':'🎂'};
+const dm={a:{o:'مریم احمدی',c:'هرات',t:['لباس زنانه','زیورآلات','کیف و کفش']},b:{o:'نازنین رضایی',c:'هرات',t:['بچگانه','دخترانه']},c:{o:'ملیکا امیری',c:'هرات',t:['لباس زنانه','کیف و کفش','زیورآلات']},d:{o:'شیدا کریمی',c:'هرات',t:['آرایشی','زیورآلات']},e:{o:'سارا نوری',c:'هرات',t:['دخترانه','بچگانه']},f:{o:'فاطمه محمدی',c:'هرات',t:['کیک و شیرینی']}};
+const sm=s=>{const d=dm[s.id]||{};return{o:s.owner||d.o||'—',c:s.city||d.c||'—',t:(s.type?s.type.split('، '):d.t||[]).slice(0,4)}};
+let focusOv=false,manage=false,over=null,delAsk=null,shopTab='all',stack=[],prev=null,navLock=false,lastN=0,skipN=0;
+const DET=['shop','product','order','report','chat','login','verify','edit'];
+const snap=()=>({page,open,view,cat,q,manage});
+const hn=()=>parseInt((location.hash.match(/\d+/)||[0])[0]);
+function restore(t){navLock=true;({page,open,view,cat,q,manage}=t);sheet=null;render();navLock=false}
+function goBack(){const t=stack.pop();if(t)restore(t);else{page='home';sheet=null;render()}if(lastN>0){skipN=1;lastN--;try{history.back()}catch(e){skipN=0}}}
+addEventListener('hashchange',()=>{const n=hn();if(skipN){skipN=0;lastN=n;return}if(n<lastN&&stack.length)restore(stack.pop());lastN=n});
+let wipe=false,pend=0,sheet=null,later=null,back=null,authMode='login',pendingEmail='',vcode='';
+const demoC={a:[['مریم',5,'پیراهن خیلی قشنگ و دقیق همان عکس بود. ارسال هم سریع بود 🌸'],['سحر',4,'بسته‌بندی عالی، فقط کمی دیر رسید.']],b:[['نازنین',5,'لباس نینی خیلی نرم بود، ممنون از شما 🧸'],['فرشته',4,'قیمت مناسب و برخورد محترمانه.']],c:[['لیلا',5,'لباس مجلسی به تنم عالی برانداز شد 👑'],['نسرین',5,'خیلی حرفه‌ای، حتماً دوباره خرید می‌کنم.']],d:[['شیدا',4,'رژ لب رنگش مثل عکس بود.']],e:[['مامان نیلا',5,'تل سر دخترم خیلی قشنگ است 🦄']]};
+function sheetHTML(s){if(!sheet)return'';const l=[...(data.comments[s.id]||[]).map(c=>[c.name,c.n,c.t]),...(demoC[s.id]||[])];const list=l.map(c=>`<div class="cm"><span class="avatar sm">${esc((c[0]||'م')[0])}</span><div><b>${esc(c[0]||'مهمان')}</b> <span class="star">${'★'.repeat(c[1])}${'☆'.repeat(5-c[1])}</span><p>${esc(c[2])}</p></div></div>`).join('');const rate=own(s)?'<p>این شاپ خودت است؛ امتیاز دادن فقط برای مشتری‌هاست 🌸</p>':s.commented?`<p>امتیاز تو: <span class="star">${'★'.repeat(s.mine)}</span><br>نظرت ثبت شد و در بخش نظرات است ✓</p><small>هر نفر فقط یک بار می‌تواند امتیاز و نظر بدهد.</small>`:`<form id="commentform"><div class="rate big-stars">${[1,2,3,4,5].map(n=>`<button type="button" data-rate="${n}" aria-label="${n} ستاره">${n<=(pend||s.mine||0)?'★':'☆'}</button>`).join('')}</div><input name="name" value="${esc(data.user?data.user.name:'')}" readonly aria-label="نام شما"><textarea name="t" rows="3" placeholder="نظرت درباره این دوکان…" required maxlength="300"></textarea><button class="main wide">ثبت امتیاز و نظر 💌</button><small>هر نفر فقط یک بار می‌تواند امتیاز و نظر بدهد.</small></form>`;return `<div class="sheet-bg"><div class="sheet" role="dialog" aria-label="نظرات"><div class="tabs"><button data-cm="list" aria-pressed="${sheet==='list'}">💬 نظرات (${l.length.toLocaleString('fa-IR')})</button><button data-cm="rate" aria-pressed="${sheet==='rate'}">⭐ امتیاز بده</button><button data-cm="close" aria-label="بستن">✕</button></div>${sheet==='list'?(list||'<p>هنوز نظری نیست.</p>')+'<small>نظرهای نمونه فرضی‌اند و نظر تو فقط در دستگاه خودت می‌ماند.</small>':rate}</div></div>`}
+function applyTheme(){const st=data.settings||{},r=document.documentElement,t=st.theme||'auto',dark=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=dark?'dark':'light';r.dataset.accent=st.accent||'pink'}
+let lastPage='';
+function rows(list){const ow=manage&&own(data.shops.find(x=>x.id===open));return list.length?[...list].reverse().map(p=>{const f=data.favs.includes(p.id),d=p.desc||demoDesc[p.id]||'';return `<div class="drow${p.sold?' sold':''}"><button class="drowb" data-view="${p.id}"><span class="dtext"><b>${esc(p.name)}</b><span class="dprice">${priceHTML(p)}</span><small>${esc(d)}</small><span class="dtags"><i>${ci[p.cat]||'🎀'} ${esc(p.cat)}</i></span></span><span class="dimg">${p.img?`<img src="${p.img}" alt="${esc(p.name)}">`:p.emoji||'🎀'}${p.sold?'<em class="sbadge">ناموجود</em>':''}</span></button>${ow?(delAsk===p.id?`<div class="oact"><span>این آگهی حذف شود؟</span><button class="main" data-del2="${p.id}">بله، حذف</button><button data-delno="1">نه</button></div>`:`<div class="oact"><button data-sold="${p.id}">${p.sold?'↩️ دوباره موجود شد':'✅ ناموجود'}</button><button data-edit="${p.id}">✏️ ویرایش</button><button data-del="${p.id}">🗑️ حذف</button></div>`):''}</div>`}).join(''):'<p>هنوز محصولی اینجا نیست 🌸</p>'}
+const baseF={a:340,b:210,c:560,d:150,e:95,f:180};
+const followers=s=>(baseF[s.id]||0)+Object.values(data.follows||{}).filter(l=>l.includes(s.id)).length;
+const fl=()=>data.user?((data.follows||{})[data.user.email]||[]):[];
+const AUTO_APPROVE=true; // بعداً با پنل مدیریت false می‌شود: شاپ جدید «در حال تایید» می‌ماند تا مدیر تایید یا رد کند
+const appr=s=>!s||!s.status||s.status==='approved';
+function startReview(){let n=0;const t=setInterval(()=>{if(!over||over.t!=='review'){clearInterval(t);return}n++;over.step=n;renderOver();if(n>=3)clearInterval(t)},900)}
+const LOGO='<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 18c0-12 16-12 16 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="17" width="34" height="27" rx="9" fill="#fff"/><path d="M24 38c-9-6-9-12-4.5-12.5 2.5 0 4 1.5 4.5 3 .5-1.5 2-3 4.5-3C33 26 33 32 24 38z" fill="#d6336c"/></svg>';
+const storefront=(title,sub,win)=>`<div class="store"><svg class="awn" viewBox="0 0 360 58" preserveAspectRatio="none" aria-hidden="true">${[...Array(8)].map((_,i)=>`<path d="M${i*45} 0h45v34a22.5 22.5 0 0 1-45 0z" style="fill:${i%2?'#fff':'var(--g1)'}"/>`).join('')}</svg><div class="sign"><i class="str l"></i><i class="str r"></i><b>${title}</b><span>${sub}</span></div>${win?`<div class="win">${win}</div>`:''}</div>`;
+const own=sh=>!!(data.user&&sh&&sh.ownerEmail===data.user.email);
+const TOUR=[['🌸','به شاپینو خوش آمدی','بازارچهٔ دخترانه، زنانه و کودکانه؛ جایی برای دیدن محصولات قشنگ و باز کردن شاپ خودت. فعلاً در شهر هرات.'],['🛍️','ویترین','آگهی‌های تازه و تخفیف‌دار را ببین و با دکمه‌های بالا دسته را انتخاب کن. روی هر آگهی بزنی، عکس‌ها و توضیحاتش باز می‌شود.'],['👑','شاپ‌ها','برترین شاپ‌ها با ستاره و مدال. با ذره‌بین بالا، شاپ را با نام یا آیدی پیدا کن؛ داخل شاپ می‌توانی دنبالش کنی و نظر بدهی.'],['🎀','شاپ من','ثبت نام کن، با کد ایمیل وارد شو و شاپ خودت را باز کن. هر حساب یک شاپ دارد و محصولاتش را از همان‌جا مدیریت می‌کند.'],['💌','سفارش و چت','روی «سفارش» یک آگهی بزن، فرم را پر کن و با فروشنده چت یا تماس بگیر.'],['⚙️','تنظیمات','رنگ و حالت تاریک، شاپ‌های دنبال‌شده، آمار شاپ و پشتیبانی همه آنجاست.']];
+function ovResults(){const q=(over.q||'').trim().toLowerCase();let l=data.shops.filter(appr);if(q)l=over.mode==='id'?l.filter(s=>String(s.code).includes(tel(q))):l.filter(s=>s.name.toLowerCase().includes(q));l.sort((a,b)=>score(b)-score(a));return l.length?l.map(s=>`<button class="shop shoprow" data-pick="${s.id}">${avatar(s)}<span class="info"><b>${esc(s.name)}</b><small>آیدی: <bdi>${s.code}</bdi></small></span></button>`).join(''):'<p>شاپی پیدا نشد 🌸</p>'}
+function renderOver(){const o=$('#over');if(!over){o.innerHTML='';return}
+if(over.t==='search'){o.innerHTML=`<div class="sheet-bg full"><div class="sheet" role="dialog" aria-label="جستجوی شاپ"><div class="tabs"><button data-ovm="name" aria-pressed="${over.mode==='name'}">🔎 نام شاپ</button><button data-ovm="id" aria-pressed="${over.mode==='id'}">🆔 آیدی</button><button data-ov="close" aria-label="بستن">✕</button></div><input id="ovq" ${over.mode==='id'?'inputmode="numeric" dir="ltr"':''} placeholder="${over.mode==='id'?'آیدی ۷ رقمی شاپ':'اسم شاپ را بنویس'}" value="${esc(over.q||'')}" autocomplete="off"><div id="ovres">${ovResults()}</div></div></div>`;return}
+if(over.t==='review'){const st=over.step,steps=['بررسی اطلاعات شاپ','بررسی نام و دسته‌ها','تأیید نهایی'],done=st>=3;o.innerHTML=`<div class="sheet-bg mid"><div class="tourcard" role="dialog" aria-label="بررسی شاپ"><div class="te">${done?(AUTO_APPROVE?'🎉':'🕓'):'🔎'}</div><h2>${done?(AUTO_APPROVE?'شاپت تأیید شد!':'شاپت در انتظار تأیید است'):'در حال بررسی شاپ…'}</h2><div class="rvlist">${steps.map((t,i)=>`<div class="rv ${st>i?'ok':st===i?'now':''}"><span>${st>i?'✓':st===i?'⏳':'○'}</span>${t}</div>`).join('')}</div><div class="prog"><i style="width:${Math.min(100,st/3*100)}%"></i></div>${done?`<p>${AUTO_APPROVE?'حالا می‌توانی محصول بگذاری و شاپت را مدیریت کنی.':'بعد از تأیید مدیریت، شاپت در لیست شاپ‌ها دیده می‌شود.'}</p><button class="main wide" data-rvgo="1">ورود به شاپ من 💖</button>`:''}</div></div>`;return}
+if(over.t==='tour'){const T=TOUR[over.i],last=over.i===TOUR.length-1;o.innerHTML=`<div class="sheet-bg mid"><div class="tourcard" role="dialog" aria-label="راهنما"><div class="te">${T[0]}</div><h2>${T[1]}</h2><p>${T[2]}</p><div class="dots">${TOUR.map((x,i)=>`<i class="${i===over.i?'on':''}"></i>`).join('')}</div><button class="main wide" data-tn="1">${last?'شروع کنیم 💖':'بعدی'}</button>${last?'':'<button class="wide" data-tdone="1">رد کردن</button>'}</div></div>`;return}
+const sh=data.shops.find(x=>x.id===over.id),url=location.href.split('#')[0],txt=`شاپ «${sh.name}» (آیدی ${sh.code}) را در شاپینو ببین 🎀`,e=encodeURIComponent;
+o.innerHTML=`<div class="sheet-bg"><div class="sheet" role="dialog" aria-label="اشتراک‌گذاری"><div class="tabs"><b style="flex:1;padding:8px">🔗 اشتراک‌گذاری شاپ</b><button data-ov="close" aria-label="بستن">✕</button></div><div class="panel">${esc(txt)}</div><a class="act" target="_blank" rel="noopener" href="https://wa.me/?text=${e(txt+' '+url)}">💬 واتساپ</a><a class="act" target="_blank" rel="noopener" href="https://t.me/share/url?url=${e(url)}&text=${e(txt)}">✈️ تلگرام</a><a class="act" href="sms:?&body=${e(txt+' '+url)}">📱 پیامک</a><a class="act" href="mailto:?subject=${e('شاپینو')}&body=${e(txt+' '+url)}">✉️ ایمیل</a><button class="wide" data-copy="1">📋 کپی لینک</button>${navigator.share?'<button class="wide" data-nshare="1">📤 برنامه‌های دیگر</button>':''}</div></div>`}
+function render(){
+stash=null;
+if(page!==lastPage){lastPage=page;scrollTo(0,0);if(!navLock){if(DET.includes(page)&&prev){stack.push(prev);lastN=stack.length;location.hash='p'+stack.length}else if(!DET.includes(page)&&stack.length){stack=[];lastN=0;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}}
+applyTheme();
+for(const s of data.shops)if(!s.code){s.code=Math.floor(1000000+Math.random()*9000000);save()}
+data.chats=data.chats||{};data.comments=data.comments||{};if(!data.follows||Array.isArray(data.follows))data.follows={};
+let h='';
+if(page==='product'){const p=data.products.find(p=>p.id===view),s=data.shops.find(s=>s.id===p.shop),f=data.favs.includes(p.id);
+const row=(k,v)=>`<div class="row"><span>${k}</span><b>${esc(v)}</b></div>`;
+h=`<button class="back" data-back="1" aria-label="برگشت">➜</button><button class="back heart" data-fav="${p.id}" aria-label="علاقه‌مندی" aria-pressed="${f}">♥</button>${slides(p)}
+<div class="panel"><h2>${esc(p.name)}</h2><b class="price">${priceHTML(p)}</b></div>
+<div class="panel"><h2>📋 مشخصات</h2>${row('دسته',p.cat)}${row('فروشنده',s.name)}${row('شهر',s.city||'هرات (نمونه)')}${row('ارسال',p.send||s.send||'ارسال داخل شهر')}</div>
+<div class="panel"><h2>🌸 توضیحات</h2><p style="white-space:pre-line">${esc(p.desc||demoDesc[p.id]||'فروشنده هنوز توضیحی ننوشته است.')}</p><small>پیش از پرداخت، رنگ، سایز و هزینهٔ ارسال را از فروشنده بپرس.</small></div>
+${p.sold?'<div class="soldbar">✅ این محصول ناموجود است</div>':own(s)?'<div class="soldbar">🌸 این آگهی خودتان است</div>':`<button class="main wide" data-buy="${p.id}">سفارش 💌</button>`}
+<button class="shop" data-shop="${s.id}"><b>🌷 ${esc(s.name)}</b><small>دیدن همهٔ محصولات این شاپ</small></button>
+<button class="wide" data-report="ask">🚩 گزارش آگهی</button>`}
+if(page==='order'){const p=data.products.find(p=>p.id===view),s=data.shops.find(s=>s.id===p.shop);h=`<button data-back="1">➜ برگشت</button><h2>🛍️ ثبت سفارش</h2><div class="panel row"><b>${esc(p.name)}</b><span>${priceHTML(p)}</span></div><form id="orderform"><div class="panel"><label>تعداد<input name="qty" id="qty" type="number" min="1" value="1" required></label><label>رنگ و سایز<input name="size"></label><label>نام گیرنده<input name="who" required value="${esc(data.user?data.user.name:'')}"></label><label>آدرس<textarea name="addr" rows="2" required></textarea></label><label>تحویل<select name="way"><option>پیک</option><option>تحویل حضوری</option></select></label><div class="row"><span>جمع (بدون هزینهٔ ارسال)</span><b class="price" id="total">${fa(fin(p))} افغانی</b></div></div><button class="main wide">ثبت و فرستادن به چت 💌</button></form>${orderBox(s)}`}
+if(page==='report')h=`<button data-back="1">➜ برگشت</button><h2>🚩 گزارش آگهی</h2><form id="reportform" class="panel"><b>مشکل این آگهی چیست؟</b>${['اطلاعات یا قیمت نادرست','عکس نامناسب','کلاهبرداری','کالای ممنوع','دلیل دیگر'].map(r=>`<label class="choice"><input type="radio" name="why" required> ${r}</label>`).join('')}<label>توضیح بیشتر<textarea name="more" rows="4"></textarea></label><button class="main wide">فرستادن گزارش</button><small>این بخش نمایشی است و گزارش به جایی فرستاده نمی‌شود.</small></form>`;
+if(page==='login'){const su=authMode==='signup';h=`<button data-back="1">➜ برگشت</button><div class="authtabs"><button data-auth="login" aria-pressed="${!su}">ورود</button><button data-auth="signup" aria-pressed="${su}">ثبت نام</button></div><form id="loginform" class="panel"><h2>${su?'🎀 ساختن حساب تازه':'💌 خوش برگشتی'}</h2>${su?'<label>نام<input name="name" required maxlength="30" autocomplete="name"></label>':''}<label>ایمیل<input name="email" type="email" dir="ltr" required autocomplete="email"></label><label>رمز عبور<input name="pw" type="password" dir="ltr" required minlength="6" autocomplete="${su?'new-password':'current-password'}"></label>${su?'<label>تکرار رمز<input name="pw2" type="password" dir="ltr" required minlength="6" autocomplete="new-password"></label>':''}<p class="err" id="err" role="alert"></p><button class="main wide">${su?'ثبت نام و دریافت کد':'ورود'}</button><small>برای چت، تماس، سفارش و امتیازدادن باید وارد شوی.</small></form>`}
+if(page==='verify')h=`<button data-back="1">➜ برگشت</button><h2>✉️ تأیید ایمیل</h2><form id="verifyform" class="panel"><p>کد ۶ رقمی برای <bdi dir="ltr">${esc(pendingEmail)}</bdi> ساخته شد.</p><p class="demo">در این نمونه ایمیل واقعی ارسال نمی‌شود. کد نمایشی: <b class="code">${vcode}</b></p><label>کد تأیید<input name="code" inputmode="numeric" maxlength="6" dir="ltr" required autocomplete="one-time-code"></label><p class="err" id="err" role="alert"></p><button class="main wide">تأیید و ورود</button><button type="button" class="wide" data-resend="1">ارسال دوباره کد</button></form>`;
+if(page==='settings'){const u=data.user,st=data.settings||{},th=st.theme||'auto',ac=st.accent||'pink',mine=u&&data.shops.find(s=>s.ownerEmail===u.email);
+h=`<h2>⚙️ تنظیمات</h2><div class="panel prof"><span class="avatar">${u?esc(u.name[0]):'👤'}</span><div>${u?`<b>${esc(u.name)}</b><small dir="ltr">${esc(u.email)}</small>`:'<b>مهمان</b><small>برای چت، سفارش و امتیاز وارد شو</small>'}</div></div>${u?`<form id="profileform" class="panel"><label>نام نمایشی<input name="name" value="${esc(u.name)}" required maxlength="30"></label><button class="main wide">ذخیره نام</button>${mine?`<button type="button" class="wide" data-shop="${mine.id}" data-manage="1">🎀 رفتن به شاپ من</button>`:''}<button type="button" class="wide" data-out="1">🚪 خروج از حساب</button></form>`:`<div class="panel"><button class="main wide" data-auth="login" data-page="login">ورود</button><button class="wide" data-auth="signup" data-page="login">ثبت نام</button></div>`}${u?(mine?`<div class="panel"><h3>📊 آمار شاپ من</h3><div class="stats">${(()=>{const mp=data.products.filter(p=>p.shop===mine.id),fo=Object.values(data.follows||{}).filter(l=>l.includes(mine.id)).length;return [['👁️','بازدید شاپ',mine.views||0],['🔎','بازدید آگهی‌ها',mp.reduce((a,p)=>a+(p.views||0),0)],['🛍️','سفارش‌ها',mine.orders||0],['⭐','فالور',fo],['💬','نظرها',(data.comments[mine.id]||[]).length],['🏷️','آگهی فعال',mp.filter(p=>!p.sold).length]].map(x=>`<div class="st"><span>${x[0]}</span><b>${fa(x[2])}</b><small>${x[1]}</small></div>`).join('')})()}</div><small>${(()=>{const t=[...data.products.filter(p=>p.shop===mine.id)].sort((a,b)=>(b.views||0)-(a.views||0))[0];return t&&t.views?'پربازدیدترین آگهی: '+esc(t.name):'هنوز بازدیدی ثبت نشده است.'})()}</small><small>آمار فقط از همین دستگاه شمرده می‌شود.</small></div>`:'<div class="panel"><h3>📊 آمار شاپ</h3><p>بعد از باز کردن شاپ، آمار بازدید و سفارش‌هایت اینجا نشان داده می‌شود.</p></div>'):''}<div class="panel"><h3>🎨 ظاهر</h3><b>حالت</b><div class="opts">${[['auto','خودکار'],['light','روشن'],['dark','تاریک']].map(o=>`<button data-theme="${o[0]}" aria-pressed="${th===o[0]}">${o[1]}</button>`).join('')}</div><b>رنگ برنامه</b><div class="opts">${[['pink','صورتی','#e0457f'],['purple','بنفش','#7b3fd1'],['peach','هلویی','#ee8a3c'],['mint','نعنایی','#2fae7c']].map(o=>`<button class="dot" data-accent="${o[0]}" aria-pressed="${ac===o[0]}" aria-label="${o[1]}" style="background:${o[2]}"></button>`).join('')}</div></div><div class="panel"><h3>⭐ شاپ‌های دنبال‌شده</h3>${!u?'<p>برای دنبال‌کردن شاپ‌ها اول وارد شو.</p>':(fl().length?fl().map(id=>data.shops.find(x=>x.id===id)).filter(Boolean).map(f=>`<div class="frow"><button class="shop shoprow" data-shop="${f.id}">${avatar(f)}<span class="info"><b>${esc(f.name)}</b><small>آیدی: <bdi>${f.code}</bdi></small></span></button><button class="unf" data-follow="${f.id}" aria-label="لغو دنبال کردن">✕</button></div>`).join(''):'<p>هنوز شاپی را دنبال نکرده‌ای 🌸</p>')}</div><div class="panel"><h3>🎧 پشتیبانی</h3><details><summary>چطور شاپ باز کنم؟</summary><p>وارد حسابت شو، «شاپ من» را بزن و فرم را پر کن. هر حساب فقط یک شاپ می‌تواند داشته باشد.</p></details><details><summary>چطور سفارش بدهم؟</summary><p>آگهی را باز کن و «سفارش» را بزن. فرم را پر کن و با فروشنده چت یا تماس بگیر.</p></details><details><summary>چرا فقط شهر هرات؟</summary><p>فعلاً فقط هرات فعال است و شهرهای دیگر به‌زودی اضافه می‌شوند.</p></details><details><summary>اطلاعاتم کجا ذخیره می‌شود؟</summary><p>در این نسخهٔ نمایشی، فقط روی همین دستگاه.</p></details><a class="act" href="mailto:support@shopino.example?subject=پشتیبانی شاپینو">✉️ ایمیل به پشتیبانی</a><small>آدرس پشتیبانی نمونه است و فعلاً به جایی نمی‌رسد.</small></div><div class="panel"><h3>ℹ️ درباره شاپینو</h3><button class="wide" data-tour="1">🎓 راهنمای شاپینو</button><p>شاپینو بازارچهٔ دخترانه، زنانه و کودکانه است؛ جایی برای باز کردن شاپ و دیدن محصولات قشنگ. فعلاً فقط در شهر هرات.</p><details><summary>قوانین و حریم خصوصی</summary><p>فقط کالای مجاز بفروش و اطلاعات درست بنویس. در این نسخه، اطلاعات تو فقط روی دستگاه خودت می‌ماند و برای کسی فرستاده نمی‌شود.</p></details><small>نسخهٔ نمایشی ۰٫۱</small></div><div class="panel"><h3>🧹 اطلاعات برنامه</h3>${wipe?'<p>همهٔ شاپ‌ها، نظرها و حساب‌های این دستگاه پاک می‌شوند. مطمئنی؟</p><button class="main wide" data-wipe2="1">بله، پاک کن</button><button class="wide" data-wipe="1">نه، پشیمان شدم</button>':'<button class="wide" data-wipe="1">پاک کردن همهٔ داده‌ها</button>'}</div>`}
+if(page==='edit'){const p=data.products.find(p=>p.id===view),sh=data.shops.find(x=>x.id===p.shop),l=cats.slice(1).filter(c=>(sh.type||'').includes(c)),opts=l.length?l:cats.slice(1);
+h=`<button data-back="1">➜ برگشت</button><h2>✏️ ویرایش آگهی</h2><form id="editform" class="panel"><label>نام محصول<input name="n" value="${esc(p.name)}" required></label><label>توضیحات<textarea name="desc" rows="3" required>${esc(p.desc||demoDesc[p.id]||'')}</textarea></label><label>قیمت (افغانی)<input name="price" type="number" min="0" value="${p.price}" required></label><label>تخفیف<select name="off">${[0,5,10,15,20,25,30,40,50,60,70].map(x=>`<option value="${x}" ${off(p)===x?'selected':''}>${x?x+'٪':'بدون تخفیف'}</option>`).join('')}</select></label><label>دسته<select name="cat">${opts.map(c=>`<option ${c===p.cat?'selected':''}>${c}</option>`).join('')}</select></label><label>روش ارسال<select name="send">${['ارسال داخل شهر','ارسال به همهٔ شهرها','تحویل حضوری'].map(x=>`<option ${(p.send||sh.send||'ارسال داخل شهر')===x?'selected':''}>${x}</option>`).join('')}</select></label><label>عکس تازه (اختیاری، تا ۴ عکس؛ جای عکس‌های قبلی می‌نشیند)<input name="photo" type="file" accept="image/*" multiple></label><div class="thumbs"></div><p class="err" id="err" role="alert"></p><button class="main wide">ذخیره تغییرات</button></form>`}
+if(page==='chats'){const l=data.shops.filter(s=>data.chats[s.id]);h='<h2>💬 گفتگوها</h2>'+(l.length?l.map(s=>`<button class="shop" data-chat="${s.id}"><b>🌷 ${esc(s.name)}</b><small>${esc(data.chats[s.id].at(-1).t)}</small></button>`).join(''):'<p>هنوز گفتگویی نداری. از دکمهٔ سفارش یک آگهی، چت را شروع کن.</p>')}
+if(page==='chat'){const s=data.shops.find(s=>s.id===open);h=`<button data-back="1">➜ برگشت</button><h2>💬 ${esc(s.name)}</h2><small>چت آزمایشی: پیام‌ها فقط در دستگاه خودت می‌مانند و به فروشنده نمی‌رسند.</small>${(data.chats[open]||[]).map(m=>`<div class="bubble ${m.me?'me':''}">${esc(m.t)}</div>`).join('')}<form id="send"><input name="t" placeholder="پیامت را بنویس…" required autocomplete="off"><button class="main wide">ارسال 💕</button></form>`}
+if(page==='home')h=`<div class="search"><input id="q" placeholder="🔍 دنبال چی می‌گردی؟" value="${esc(q)}"><button data-page="favs" aria-label="علاقه‌مندی‌ها">♥${data.favs.length?`<b>${data.favs.length.toLocaleString('fa-IR')}</b>`:''}</button></div><div class="chips">${cats.map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')}</div><h2>تازه‌رسیده‌ها ✨</h2><div id="res">${results()}</div>`;
+if(page==='shops')h='<h2>👑 برترین شاپ‌ها</h2>'+[...data.shops].filter(appr).sort((a,b)=>score(b)-score(a)||votes(b)-votes(a)).map((s,i)=>`<button class="shop shoprow" data-shop="${s.id}">${avatar(s)}<span class="info"><b>${esc(s.name)}</b><span>${stars(s)}</span><small>آیدی: <bdi>${s.code}</bdi></small></span><span class="rank">${['🥇','🥈','🥉'][i]||''}</span></button>`).join('')+'<small>امتیاز شاپ‌های نمونه فرضی است.</small>';
+if(page==='shop'){const s=data.shops.find(s=>s.id===open),m=sm(s);h=`<button class="back2" data-back="1">➜ برگشت</button>${own(s)&&manage&&s.status==='pending'?'<div class="soldbar">🕓 شاپ شما در حال تأیید است و هنوز در لیست شاپ‌ها دیده نمی‌شود.</div>':''}${own(s)&&manage?storefront(esc(s.name),'🟢 باز است · شاپ من',`<div><b>${fa(data.products.filter(p=>p.shop===s.id).length)}</b><small>آگهی</small></div><div><b>${fa(Object.values(data.follows||{}).filter(l=>l.includes(s.id)).length)}</b><small>فالور</small></div><div><b>${fa(s.views||0)}</b><small>بازدید</small></div>`):''}${own(s)&&!manage?'<div class="soldbar">🌸 این شاپ خودت است. برای ویرایش و مدیریت برو «شاپ من». <button class="main" data-page="new">رفتن به شاپ من</button></div>':''}<div class="panel shopbox"><div class="shophead"><div class="hinfo"><h2>${esc(s.name)}</h2><small>آیدی: <bdi>${s.code}</bdi> <button class="cp" data-copyid="${s.code}" aria-label="کپی آیدی"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg></button></small><small>👩‍💼 مدیر: ${esc(m.o)}</small><small><svg class="pin" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></svg> شهر: ${esc(m.c)}</small></div><div class="side">${avatar(s)}${(s.demo||s.phone)?`<a class="ct" dir="ltr" href="tel:${tel(s.demo?'0700000000':s.phone)}">📞 ${esc(s.demo?'0700000000':s.phone)}</a>`:''}${(s.demo||s.email)?`<a class="ct" dir="ltr" href="mailto:${esc(s.demo?s.id+'@example.com':s.email)}">✉️ ${esc(s.demo?s.id+'@example.com':s.email)}</a>`:''}</div></div><div class="cats">${m.t.map(c=>`<span class="cat">${ci[c]||'🎀'} ${esc(c)}</span>`).join('')}</div><div class="boxfoot"><div class="fc"><b>${fa(followers(s))}</b><small>فالور</small></div>${own(s)?'<div class="grow"></div>':`<button class="fbtn" data-follow="${s.id}" aria-pressed="${fl().includes(s.id)}">${fl().includes(s.id)?'✓ دنبال می‌کنی':'➕ دنبال کردن'}</button>`}<button class="shr" data-share="${s.id}" aria-label="اشتراک‌گذاری"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg></button></div></div><div class="ratebar"><span>${stars(s,true)}</span><button class="cbtn" data-cm="list">💬 نظرات</button></div><div class="authtabs"><button data-stab="all" aria-pressed="${shopTab==='all'}">همهٔ محصولات</button><button data-stab="off" aria-pressed="${shopTab==='off'}">🏷️ تخفیف‌خورده‌ها</button></div>`+(s.demo||shopTab==='off'||!manage||!own(s)?'':`<form id="add"><input name="n" placeholder="نام محصول" required><textarea name="desc" rows="3" placeholder="توضیحات: رنگ، سایز، جنس…" required></textarea><input name="price" type="number" min="0" placeholder="قیمت (افغانی)" required><label>تخفیف (اختیاری)<select name="off"><option value="0">بدون تخفیف</option><option value="5">5٪</option><option value="10">10٪</option><option value="15">15٪</option><option value="20">20٪</option><option value="25">25٪</option><option value="30">30٪</option><option value="40">40٪</option><option value="50">50٪</option><option value="60">60٪</option><option value="70">70٪</option></select></label><select name="cat">${(()=>{const l=cats.slice(1).filter(c=>(s.type||'').includes(c));return l.length?l:cats.slice(1)})().map(c=>`<option>${c}</option>`).join('')}</select><label>روش ارسال<select name="send"><option>ارسال داخل شهر</option><option>ارسال به همهٔ شهرها</option><option>تحویل حضوری</option></select></label><label>شکلک محصول (برای وقتی عکس نگذاشتی)<select name="emoji">${['🎀','👗','👜','💄','💍','🧸','🩰','🌸','👠','🧴'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>عکس‌های محصول (تا ۴ عکس، اختیاری)<input name="photo" type="file" accept="image/*" multiple></label><div class="thumbs"></div><p class="err" id="err" role="alert"></p><button class="main">گذاشتن محصول</button></form>`)+rows(data.products.filter(p=>p.shop===open&&(shopTab==='all'||off(p)>0)))+sheetHTML(s)}
+const mine=data.user&&data.shops.find(s=>s.ownerEmail===data.user.email);
+if(page==='new'&&mine)h=`<h2>🌷 شاپ تو</h2><div class="panel"><p>هر حساب فقط یک شاپ می‌تواند داشته باشد.</p><h2 style="display:block">${esc(mine.name)}</h2><button class="main wide" data-shop="${mine.id}" data-manage="1">رفتن به شاپ من</button></div>`;
+else if(page==='new')h=`<h2>شاپ خودت را باز کن 💕</h2><form id="newshop" novalidate><div class="panel"><h2>🎀 اطلاعات شاپ</h2><label>عکس پروفایل شاپ<input name="logo" type="file" accept="image/*"></label><label>نام شاپ<input name="n" required minlength="3" maxlength="40" placeholder="مثلاً گل‌دخت"></label><div class="pick"><b>چی می‌فروشی؟ (حداکثر ۴ دسته)</b><br>${cats.slice(1).map(c=>`<label class="chip"><input type="checkbox" name="types" value="${c}"><span>${c}</span></label>`).join('')}</div><label>نام مدیر شاپ<input name="owner" required minlength="3"></label><label>شهر<select name="city" required><option>هرات</option><option disabled>کابل (به‌زودی)</option><option disabled>مزار شریف (به‌زودی)</option><option disabled>قندهار (به‌زودی)</option><option disabled>جلال‌آباد (به‌زودی)</option><option disabled>کندز (به‌زودی)</option></select></label><label>واتساپ یا تماس<input name="phone" type="tel" inputmode="tel" required minlength="9" placeholder="مثلاً 0700123456"></label><label>ایمیل (اختیاری)<input name="email" type="email" dir="ltr"></label><p class="err" id="err" role="alert"></p><button class="main wide">باز کردن شاپ 💕</button></div></form>`;
+if(page==='favs')h='<h2>دوست‌داشتنی‌هایم ♥</h2>'+cards(data.products.filter(p=>data.favs.includes(p.id)));
+data.chats=data.chats||{};
+prev=snap();renderOver();if(focusOv){focusOv=false;const i=$('#ovq');if(i&&i.focus)i.focus({preventScroll:true})}document.body.classList.toggle('lst',page==='shops');document.body.classList.toggle('storehd',page==='new');document.body.classList.toggle('shopp',page==='shop');
+$('#view').innerHTML=h;
+const head={shops:['👑 شاپ‌ها','<span class="sub">✨ برترین دوکان‌های شاپینو ✨</span>'],shop:['🌷 دوکان','به این دوکان خوش آمدی'],new:['🎀 شاپ من','<span class="sub">✨ دوکان خودت را باز کن ✨</span>'],chats:['💌 چت','گفتگوهای تو'],chat:['💌 گفتگو','پیام به دوکان'],edit:['✏️ ویرایش','ویرایش آگهی'],settings:['⚙️ تنظیمات','حساب، ظاهر و درباره شاپینو'],login:['💌 ورود و ثبت نام','با ایمیل وارد شو'],verify:['✉️ تأیید','کد ایمیل را وارد کن'],favs:['💖 علاقه‌مندی‌ها','چیزهایی که دلت را برده']}[page]||['🎀 شاپینو','بازارچهٔ دخترونه، زنونه و کوچولوها'];
+const logo='<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 18c0-12 16-12 16 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="17" width="34" height="27" rx="9" fill="#fff"/><path d="M24 38c-9-6-9-12-4.5-12.5 2.5 0 4 1.5 4.5 3 .5-1.5 2-3 4.5-3C33 26 33 32 24 38z" fill="#d6336c"/></svg>';
+if(page==='new')$('.awning').innerHTML=storefront('شاپ من','✨ دوکان خودت را باز کن');else $('.awning').innerHTML=`<h1>${page==='shops'?logo+'<span>برترین شاپ‌ها</span>':page==='new'?logo+'<span>شاپ من</span>':head[0]}</h1>${head[1]}${page==='shops'?'<button class="hsearch" data-hs="1" aria-label="جستجوی شاپ">🔍</button>':''}`;
+document.body.classList.toggle('detail',['product','order','report','edit'].includes(page));
+if(!$('#nav').dataset.ready){$('#nav').innerHTML=[['home','🌸','ویترین'],['shops','🛍️','شاپ‌ها'],['new','🎀','شاپ من'],['chats','💌','چت'],['settings','⚙️','تنظیمات']].map(n=>`<button data-page="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join('');$('#nav').dataset.ready=1}
+document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===page)));
+}
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+let maxH=0,lastW=0;
+function kb(){const v=window.visualViewport,h=v?v.height:innerHeight;if(innerWidth!==lastW){lastW=innerWidth;maxH=0}maxH=Math.max(maxH,innerHeight,h);document.body.classList.toggle('typing',h<maxH*.75)}
+addEventListener('resize',kb);if(window.visualViewport)visualViewport.addEventListener('resize',kb);kb();
+document.addEventListener('click',e=>{if(e.target.classList.contains('sheet-bg')){if(over){if(over.t==='tour'){data.tourDone=1;save()}over=null;renderOver();return}sheet=null;render();return}const b=e.target.closest('button');if(!b)return;act({...b.dataset})});
+function act(d){
+if(d.view){const vp=data.products.find(p=>p.id===d.view);if(vp&&!own(data.shops.find(x=>x.id===vp.shop))){vp.views=(vp.views||0)+1;save()}}
+if(d.shop||d.pick){const vs=data.shops.find(x=>x.id===(d.shop||d.pick));if(vs&&!own(vs)){vs.views=(vs.views||0)+1;save()}}
+if(d.back){goBack();return}
+if(d.buy){const bp=data.products.find(p=>p.id===d.buy);if(bp&&bp.sold){say('این محصول ناموجود است');return}if(bp&&own(data.shops.find(x=>x.id===bp.shop))){say('این آگهی خودتان است 🌸');return}}
+if(d.rvgo){over=null;renderOver();return}
+if(d.tour){over={t:'tour',i:0};renderOver();return}
+if(d.tn){over.i++;if(over.i>=TOUR.length){data.tourDone=1;save();over=null}renderOver();return}
+if(d.tdone){data.tourDone=1;save();over=null;renderOver();return}
+if(d.hs||d.ovm||d.ov||d.share){if(d.hs)over={t:'search',mode:'name',q:''};else if(d.ovm){over.mode=d.ovm;over.q=''}else if(d.ov)over=null;else over={t:'share',id:d.share};renderOver();if(over&&over.t==='search'){const i=$('#ovq');if(i&&i.focus)i.focus({preventScroll:true})}return}
+if(d.auth)authMode=d.auth;
+if((d.buy||d.follow||d.chat||d.report||d.page==='new'||d.page==='chats'||d.cm==='rate')&&!data.user){later=d;back={page,open,view};page='login';sheet=null;render();err('اول وارد شو یا ثبت نام کن 💌');return}
+if(d.page==='new'&&data.user){const m=data.shops.find(s=>s.ownerEmail===data.user.email);if(m){page='shop';open=m.id;pend=0;sheet=null;shopTab='all';manage=true;say('');render();return}}
+if(d.out){data.user=null;save()}else if(d.page){page=d.page;sheet=null}else if(d.cat){cat=d.cat}else if(d.shop){page='shop';open=d.shop;pend=0;sheet=null;shopTab='all';manage=!!d.manage}else if(d.view){page='product';view=d.view;ordering=false;reporting=false;scrollTo(0,0)}
+else if(d.fav){data.favs=data.favs.includes(d.fav)?data.favs.filter(x=>x!==d.fav):[...data.favs,d.fav];save()}
+else if(d.theme){data.settings={...(data.settings||{}),theme:d.theme};save()}
+else if(d.accent){data.settings={...(data.settings||{}),accent:d.accent};save()}
+else if(d.wipe){wipe=!wipe}
+else if(d.wipe2){try{localStorage.removeItem('shopino')}catch(e){}location.reload();return}
+else if(d.stab){shopTab=d.stab}
+else if(d.hs){focusOv=true;over={t:'search',mode:'name',q:''}}
+else if(d.ovm){focusOv=true;over.mode=d.ovm;over.q=''}
+else if(d.ov){over=null}
+else if(d.pick){over=null;page='shop';open=d.pick;pend=0;sheet=null;shopTab='all';manage=false}
+else if(d.share){over={t:'share',id:d.share}}
+else if(d.copyid){if(navigator.clipboard)navigator.clipboard.writeText(String(d.copyid)).then(()=>say('آیدی کپی شد ✅'),()=>say('کپی نشد؛ آیدی: '+d.copyid));else say('آیدی: '+d.copyid);return}
+else if(d.copy){const u=location.href.split('#')[0];if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>say('لینک کپی شد ✅'),()=>say('کپی نشد؛ لینک را از نوار مرورگر بردار.'));else say('کپی نشد؛ لینک را از نوار مرورگر بردار.');return}
+else if(d.nshare){try{navigator.share({title:'شاپینو',text:'شاپینو؛ بازارچهٔ دخترانه 🎀',url:location.href.split('#')[0]}).catch(()=>{})}catch(x){}return}
+else if(d.edit){const p=data.products.find(p=>p.id===d.edit);if(p&&own(data.shops.find(x=>x.id===p.shop))){page='edit';view=d.edit}}
+else if(d.follow){const e=data.user.email,l=data.follows[e]||[],on=l.includes(d.follow);data.follows[e]=on?l.filter(x=>x!==d.follow):[...l,d.follow];save();say(on?'دنبال کردن لغو شد':'شاپ دنبال شد ⭐')}
+else if(d.sold){const p=data.products.find(p=>p.id===d.sold);if(p&&own(data.shops.find(x=>x.id===p.shop))){p.sold=!p.sold;save();say(p.sold?'محصول ناموجود شد ✅':'محصول دوباره موجود شد 🌸')}}
+else if(d.del){delAsk=d.del}
+else if(d.delno){delAsk=null}
+else if(d.del2){const p=data.products.find(p=>p.id===d.del2);if(p&&own(data.shops.find(x=>x.id===p.shop))){data.products=data.products.filter(x=>x.id!==d.del2);data.favs=data.favs.filter(x=>x!==d.del2);save();say('آگهی حذف شد 🗑️')}delAsk=null}
+else if(d.resend){vcode=String(Math.floor(100000+Math.random()*900000))}
+else if(d.auth){authMode=d.auth;say('')}
+else if(d.cm){sheet=d.cm==='close'?null:d.cm}
+else if(d.rate){pend=+d.rate;document.querySelectorAll('[data-rate]').forEach(b=>b.textContent=+b.dataset.rate<=pend?'★':'☆');return}
+else if(d.chat){page='chat';open=d.chat;scrollTo(0,0)}
+else if(d.report){page='report';scrollTo(0,0)}
+else if(d.buy){page='order';view=d.buy;scrollTo(0,0)}
+else return;say('');render()}
+document.addEventListener('change',e=>{if(e.target.name==='types'&&document.querySelectorAll('[name=types]:checked').length>4){e.target.checked=false;err('حداکثر ۴ دسته می‌توانی انتخاب کنی.')}});
+document.addEventListener('input',e=>{if(e.target.id==='ovq'){over.q=e.target.value;$('#ovres').innerHTML=ovResults();return}if(e.target.id==='q'){q=e.target.value;$('#res').innerHTML=results();if(document.activeElement!==e.target)e.target.focus()}});
+function err(t){const x=$('#err');if(x){x.textContent=t;x.scrollIntoView({block:'nearest'})}}
+function startVerify(em){pendingEmail=em;vcode=String(Math.floor(100000+Math.random()*900000));page='verify';render();scrollTo(0,0)}
+function enter(acc,em){data.user={name:acc.name,email:em};save();const d=later,b=back;later=back=null;if(b){page=b.page;open=b.open;view=b.view}else page='home';say('خوش آمدی '+acc.name+' 💖');if(d)act(d);else render();scrollTo(0,0)}
+async function hash(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(t)))}}
+function draw(img,w,h){const k=Math.min(1,700/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}
+async function shrink(file){
+if(window.createImageBitmap){try{const bm=await createImageBitmap(file,{imageOrientation:'from-image'});const r=draw(bm,bm.width,bm.height);if(bm.close)bm.close();return r}catch(e){}}
+return new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('timeout')),20000),r=new FileReader();r.onerror=()=>{clearTimeout(t);no(new Error('read'))};r.onload=()=>{const i=new Image();i.onload=()=>{clearTimeout(t);try{ok(draw(i,i.naturalWidth||i.width,i.naturalHeight||i.height))}catch(e){no(e)}};i.onerror=()=>{clearTimeout(t);no(new Error('decode'))};i.src=r.result};r.readAsDataURL(file)})}
+let stash=null,stashTok=0;
+['change','input'].forEach(ev=>document.addEventListener(ev,async e=>{const t=e.target;if(t.type!=='file'||t.name!=='photo')return;const box=t.closest('form').querySelector('.thumbs'),files=[...t.files].slice(0,4);if(!files.length){stash=null;box.innerHTML='';return}box.innerHTML='<small>در حال آماده‌سازی عکس‌ها…</small>';const tok=++stashTok;try{const r=await Promise.all(files.map(shrink));if(tok!==stashTok)return;stash=r;box.innerHTML=r.map(x=>`<img src="${x}" alt="">`).join('')+(t.files.length>4?'<small>فقط ۴ عکس اول انتخاب شد.</small>':'')}catch(x){stash=null;const inf=files.map(f=>(f.type||'?')+' '+Math.round(f.size/1024)+'KB').join('، ');box.innerHTML='<p class="err">این عکس‌ها باز نشد'+(/hei[cf]/i.test(inf)?' (فرمت HEIC پشتیبانی نمی‌شود؛ عکس JPG یا PNG انتخاب کن)':'؛ عکس JPG یا PNG دیگری انتخاب کن')+'<br><small dir="ltr">'+inf+' | '+(x&&x.message||x)+'</small></p>'}}));
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=new FormData(f),id='x'+Date.now();
+if(f.id==='profileform'){const nm=v.get('name').trim();if(nm&&data.user){data.user.name=nm;if(data.accounts&&data.accounts[data.user.email])data.accounts[data.user.email].name=nm;save();render();say('نامت ذخیره شد 💖')}return}
+if(f.id==='verifyform'){const em=pendingEmail,acc=data.accounts[em];if(v.get('code').trim()!==vcode){err('کد درست نیست؛ دوباره بررسی کن.');return}acc.verified=true;enter(acc,em);return}
+if(f.id==='loginform'){const em=v.get('email').trim().toLowerCase(),pw=v.get('pw'),hh=await hash(em+pw);data.accounts=data.accounts||{};let acc=data.accounts[em];
+if(authMode==='signup'){if(acc){authMode='login';render();err('این ایمیل قبلاً ثبت نام کرده؛ وارد شو.');return}if(pw!==v.get('pw2')){err('رمزها یکسان نیستند.');return}data.accounts[em]={name:v.get('name'),hash:hh,verified:false};save();startVerify(em);return}
+if(!acc||acc.hash!==hh){err('ایمیل یا رمز اشتباه است. اگر حساب نداری ثبت نام کن.');return}
+if(acc.verified===false){startVerify(em);return}
+enter(acc,em);return}
+if(!data.user)return;
+if(f.id==='editform'){const p=data.products.find(p=>p.id===view);if(!p||!own(data.shops.find(x=>x.id===p.shop)))return;const files=v.getAll('photo').filter(x=>x.size);if(files.length){try{p.imgs=stash||await Promise.all(files.slice(0,4).map(shrink));p.img=p.imgs[0]}catch(x){err('این عکس باز نشد؛ یک عکس JPG یا PNG انتخاب کن.');return}}p.name=v.get('n');p.desc=v.get('desc');p.price=+v.get('price');p.off=+v.get('off')||0;p.cat=v.get('cat');p.send=v.get('send');stash=null;save();goBack();say('تغییرات ذخیره شد 💖');return}
+if(f.id==='commentform'){const sh=data.shops.find(s=>s.id===open),r=pend||sh.mine;if(!r){say('اول ستاره بده ⭐');scrollTo(0,0);return}sh.mine=r;sh.commented=1;(data.comments[open]=data.comments[open]||[]).unshift({name:data.user.name,n:r,t:v.get('t')});sheet='list';save();render();return}
+if(f.id==='reportform'){page='product';render();say('ممنون 🌸 گزارش نمایشی ثبت شد.');scrollTo(0,0);return}
+if(f.id==='orderform'){const p=data.products.find(p=>p.id===view);open=p.shop;{const os=data.shops.find(x=>x.id===open);p.orders=(p.orders||0)+1;os.orders=(os.orders||0)+1}const l=data.chats[open]=data.chats[open]||[];l.push({me:1,t:`سفارش: ${p.name}، تعداد ${v.get('qty')}، رنگ/سایز: ${v.get('size')||'-'}، گیرنده: ${v.get('who')}، آدرس: ${v.get('addr')}، تحویل: ${v.get('way')}`});if(data.shops.find(s=>s.id===open).demo)l.push({t:'پاسخ خودکار نمونه: سفارشت را دیدم عزیزم 🌸'});save();page='chat';render();scrollTo(0,0);return}
+if(f.id==='send'){const l=data.chats[open]=data.chats[open]||[];l.push({me:1,t:v.get('t')});if(data.shops.find(s=>s.id===open).demo)l.push({t:'پاسخ خودکار نمونه: سلام عزیزم 🌸 چه رنگ و سایزی می‌خواهی؟'});save();render();scrollTo(0,document.body.scrollHeight);return}
+if(f.id==='newshop'){{const nm=(v.get('n')||'').trim(),ow=(v.get('owner')||'').trim(),ph=tel(v.get('phone')||'');if(nm.length<3){err('نام شاپ باید حداقل ۳ حرف باشد.');return}if(ow.length<3){err('نام مدیر شاپ باید حداقل ۳ حرف باشد.');return}if(ph.length<9){err('شماره موبایل باید حداقل ۹ رقم باشد.');return}}
+if(!v.getAll('types').length||v.getAll('types').length>4){err('بین ۱ تا ۴ دسته انتخاب کن.');return}
+if(data.shops.some(s=>s.ownerEmail===data.user.email)){say('هر حساب فقط یک شاپ می‌تواند باز کند.');render();return}data.shops.push({id,ownerEmail:data.user.email,name:v.get('n'),...Object.fromEntries(['phone','email','owner','city'].map(k=>[k,v.get(k)])),type:v.getAll('types').join('، '),status:AUTO_APPROVE?'approved':'pending',createdAt:Date.now()});const lg=v.get('logo');if(lg&&lg.size){try{data.shops.at(-1).logo=await shrink(lg)}catch(x){}}manage=true;page='shop';open=id;over={t:'review',id,step:0};startReview()}
+else{try{const imgs=stash||await Promise.all(v.getAll('photo').filter(f=>f.size).slice(0,4).map(shrink)),img=imgs[0];data.products.push({id,shop:open,name:v.get('n'),price:v.get('price'),cat:v.get('cat'),desc:v.get('desc'),off:+v.get('off')||0,send:v.get('send'),emoji:v.get('emoji')||'🎀',img,imgs:imgs.length?imgs:undefined});say('محصولت در صفحهٔ اصلی قرار گرفت 💖')}catch(x){err('این عکس باز نشد؛ یک عکس JPG یا PNG دیگر انتخاب کن. ('+(x&&x.message||x)+')');return}}
+stash=null;save();render();scrollTo(0,0)});
+render();
+if(!data.tourDone){over={t:'tour',i:0};renderOver()}
+</script>
+</body>
+</html>
